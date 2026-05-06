@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  bridge:
+    build: .
+    image: telegram-openclaw-bridge:latest
+    environment:
+      - TELEGRAM_TOKEN=${TELEGRAM_TOKEN}
+      - OPENCLAW_AGENT_CMD=${OPENCLAW_AGENT_CMD:-openclaw}
+    restart: unless-stopped
+    # If you want the container to use the host's openclaw binary, mount it and set OPENCLAW_AGENT_CMD
+    # volumes:
+    #   - /usr/local/bin/openclaw:/usr/local/bin/openclaw:ro
